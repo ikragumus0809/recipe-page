@@ -1,0 +1,259 @@
+/* 1. RENK PALETİ (Boya Kovalarımız) */
+/* Burada renklere isim takıyoruz ki aşağıda kolayca çağıralım. */
+:root {
+  /* RENKLERİMİZ */
+  --bej-rengi: hsl(30, 54%, 90%);
+  --beyaz: hsl(0, 0%, 100%);
+  --koyu-gri: hsl(30, 10%, 34%); /* Düz yazılar için */
+  --koyu-baslik: hsl(24, 5%, 18%); /* H1 başlığı için (Neredeyse siyah) */
+  --kahve: hsl(14, 45%, 36%); /* H2 başlıkları için (Kiremit rengi) */
+  --acik-pembe: hsl(330, 100%, 98%); /* Kutunun arka planı */
+  --koyu-pembe: hsl(332, 51%, 32%); /* Kutunun başlığı */
+  /* FONT AİLELERİ */
+  --baslik-fontu: "Young Serif", serif; /* Tırnaklı (Klasik) */
+  --yazi-fontu: "Outfit", sans-serif; /* Tırnaksız (Modern) */
+  --cizgi-rengi: hsl(30, 18%, 87%);
+}
+/* 2. GENEL TEMİZLİK */
+/* Yıldız (*) demek "Herkes" demektir. */
+* {
+  /* Kutuların boyutunu hesaplarken kenarlıkları da dahil et (Matematik karışmasın) */
+  box-sizing: border-box;
+  /* Tarayıcının verdiği gereksiz boşlukları sıfırla */
+  margin: 0;
+  padding: 0;
+}
+body {
+  /* Paletimizden bej rengini aldık, duvara sürdük */
+  background-color: var(--bej-rengi);
+
+  /* Yazı tipi daha güzel görünsün */
+  font-family: sans-serif;
+
+  /* KARTI ORTALAMA KOMUTLARI */
+  /* 1. Sayfayı esnek yap */
+  display: flex;
+  /* 2. Yatayda ortala */
+  justify-content: center;
+  /* 3. Dikeyde ortala */
+  align-items: center;
+
+  /* Sayfa en az ekran boyu kadar olsun ki dikey ortalama çalışsın */
+  min-height: 100vh;
+  /* BEYAZ KART (Ana Kutumuz) */
+ 
+}
+ .recipe-card {
+    background-color: var(--beyaz); /* Rengi beyaz yap */
+    width: 736px; /* Genişliği ayarla */
+    padding: 40px; /* İçerik kenarlara yapışmasın, boşluk bırak */
+    border-radius: 24px; /* Köşeleri yuvarlat */
+  }
+
+  /* RESİM AYARI */
+  img {
+    width: 100%; /* Resim, kutusu ne kadarsa o kadar olsun, taşmasın */
+    border-radius: 12px; /* Resmin köşelerini de biraz yuvarlat */
+  }
+  /* ANA BAŞLIK (H1) */
+  h1 {
+    /* 1. FONTU DEĞİŞTİR */
+    /* Değişkene kaydettiğimiz Young Serif'i kullan */
+    font-family: var(--baslik-fontu);
+
+    /* 2. RENGİ DEĞİŞTİR */
+    color: var(--koyu-baslik);
+
+    /* 3. BOYUTU AYARLA */
+    font-size: 2.5rem; /* rem = Tarayıcının standart boyutunun 2.5 katı */
+
+    /* 4. BOŞLUK AYARLA */
+    margin-top: 1.5rem; /* Üstten boşluk */
+    margin-bottom: 1.5rem; /* Alttan boşluk */
+
+    /* 5. SATIR YÜKSEKLİĞİ */
+    line-height: 1; /* Satırlar birbirine biraz daha yakın dursun */
+  }
+  p {
+    /* Düz yazı fontunu kullan (Outfit) */
+    font-family: var(--yazi-fontu);
+
+    /* Koyu gri rengini kullan */
+    color: var(--koyu-gri);
+
+    /* Satırların arası açılsın, rahat okunsun */
+    line-height: 1.5;
+
+    /* Paragrafların altından boşluk bırak */
+    margin-bottom: 1rem;
+  }
+  /* ALT BAŞLIKLAR (Ingredients, Instructions vb.) */
+  h2 {
+    font-family: var(--baslik-fontu); /* Young Serif */
+    color: var(--kahve); /* Kiremit rengi */
+    font-size: 1.75rem; /* Ana başlıktan biraz küçük */
+    margin-bottom: 1rem; /* Altındaki listeye yapışmasın */
+    margin-top: 1.5rem; /* Üstündeki çizgiden ayrılsın */
+  }
+  /* LİSTE AYARLARI (UL ve OL) */
+  /* Hem noktalı (ul) hem numaralı (ol) listeler için ortak kurallar */
+  ul,
+  ol {
+    /* Yazı tipini ayarla */
+    font-family: var(--yazi-fontu);
+
+    /* Yazı rengini koyu gri yap */
+    color: var(--koyu-gri);
+
+    /* Maddeleri biraz içeriden başlat (Girinti) */
+    padding-left: 1.5rem;
+
+    /* Listeden sonra alttaki çizgiye veya başlığa yapışmasın */
+    margin-bottom: 2rem;
+  }
+
+  /* MADDELERİN KENDİSİ (LI) */
+  li {
+    /* Satırlar rahat okunsun */
+    line-height: 1.5;
+
+    /* Her maddenin altına boşluk koyalım ki birbirine girmesin */
+    margin-bottom: 0.5rem;
+
+    /* Nokta ile yazı arasına biraz nefes payı bırakalım */
+    padding-left: 1rem;
+  }
+
+  /* SİHİRLİ DOKUNUŞ: Noktaların ve Sayıların Rengi (::marker) */
+  /* Tasarıma bakarsan madde başındaki noktalar ve sayılar kahverengi/koyu pembe duruyor */
+  li::marker {
+    color: var(--kahve); /* Paletimizdeki kahverengiyi kullandık */
+    font-weight: bold; /* Sayılar kalın olsun */
+  }
+  /* HAZIRLIK SÜRESİ KUTUSU */
+  .prep-time {
+    /* 1. RENK */
+    background-color: var(--acik-pembe); /* Paletimizdeki açık pembeyi sürdük */
+
+    /* 2. BOŞLUKLAR (Padding vs Margin) */
+    /* PADDING: Kutunun duvarı ile içindeki yazılar arasındaki mesafe.
+       Bunu vermezsek yazılar pembe alanın kenarına yapışır. */
+    padding: 1.5rem;
+
+    /* MARGIN: Kutunun dışındaki boşluk.
+       Üstteki paragraftan ve alttaki malzemelerden uzak dursun. */
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+
+    /* 3. KENARLAR */
+    border-radius: 12px; /* Köşeleri hafifçe yuvarlat */
+  }
+  /* Kutunun içindeki H3 başlığına özel ayar */
+  .prep-time h3 {
+    /* Rengi koyu pembe yap */
+    color: var(--koyu-pembe);
+
+    /* Fontu modern olanla değiştir (Tasarımda burası tırnaksız font) */
+    font-family: var(--yazi-fontu);
+
+    /* Font boyutunu ayarla */
+    font-size: 1.25rem;
+
+    /* Listenin tepesine yapışmasın */
+    margin-bottom: 1rem;
+  }
+/* AYIRICI ÇİZGİLER (HR) */
+hr {
+    /* Eski çirkin kenarlığı sil */
+    border: none; 
+    
+    /* Sadece üst tarafa 1 piksellik boya sür */
+    border-top: 1px solid var(--cizgi-rengi);
+    
+    /* Çizginin altından ve üstünden boşluk bırak */
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+/* BESİN DEĞERLERİ SATIRLARI */
+.nutrition-row {
+    /* 1. MIKNATIS ETKİSİ (Flex) */
+    display: flex;
+    
+    /* 2. KÖŞELERE İTME (Space Between) */
+    /* Bu komut, içindeki iki eşyayı (span'ları) birbirinden en uzağa iter.
+       Biri en sola, biri en sağa yapışır. */
+    justify-content: space-between;
+    
+    /* 3. BOŞLUK VE ÇİZGİ */
+    padding: 0.75rem 2rem; /* Yazının etrafında biraz boşluk olsun */
+    border-bottom: 1px solid var(--cizgi-rengi); /* Altına çizgi çek */
+}
+
+/* SON SATIR AYARI (:last-child) */
+/* Tablonun en altındaki satırın (Fat) altında çizgi olmasın istiyoruz. */
+.nutrition-row:last-child {
+    border-bottom: none;
+}
+.value {
+    color: var(--kahve);
+    font-weight: 700;
+}
+/* MOBİL UYUMLULUK (MEDIA QUERY)
+  Anlamı: "Eğer ekran genişliği 600px'den küçükse (yani telefonsa)
+  aşağıdaki kuralları uygula."
+*/
+@media (max-width: 600px) {
+    
+    /* 1. DUVAR (BODY) */
+    body {
+        /* Mobilde arka plan bej olmasın, bembeyaz olsun */
+        background-color: var(--beyaz);
+        /* Kenarlardaki boşlukları kaldır, telefonun tamamını kullanalım */
+        padding: 0;
+    }
+
+    /* 2. BEYAZ KART (.recipe-card) */
+    .recipe-card {
+        /* Kartın genişliği ekran kadar olsun */
+        width: 100%;
+        /* Kenar yuvarlaklığını kaldır (Ekranı tam kaplasın) */
+        border-radius: 0;
+        /* Kartın içindeki ana boşluğu SIFIRLA */
+        /* Böylece resim ekranın en sağına ve soluna yapışacak */
+        padding: 10;
+        /* Gölge vs varsa kaldır */
+        box-shadow: none;
+    }
+
+    /* 3. RESİM (img) */
+    img {
+        /* Resmin kenarlarındaki yuvarlaklığı kaldır */
+        border-radius: 0;
+    }
+
+    /* 4. YAZILAR (.content) - ÇOK ÖNEMLİ! */
+    /* Kartın padding'ini sildiğimiz için resim kenara yapıştı (İstediğimiz bu).
+       AMA yazılar da kenara yapıştı (Bunu istemiyoruz).
+       Bu yüzden yazıların olduğu kutuya özel boşluk veriyoruz.
+    */
+   .content {
+        /* Eski kodda burası 30px idi.
+           320px ekranda yer kazanmak için bunu 20px'e (veya 1.25rem) düşürüyoruz. */
+        padding: 20px; 
+    }
+
+    /* BAŞLIK AYARI */
+    /* 320px ekranda kocaman başlık (2.5rem) çok yer kaplar ve kötü bölünür.
+       Onu mobilde biraz küçültüyoruz. */
+    h1 {
+        font-size: 2rem; /* Mobilde biraz daha kibar olsun */
+        line-height: 1.1;
+    }
+
+    /* TABLO GÜVENLİĞİ */
+    /* Eğer ekran çok çok daralırsa tablodaki yazılar birbirine girmesin. */
+    .nutrition-row {
+        padding-left: 0;  /* Tablonun yan boşluklarını sıfırla */
+        padding-right: 0; /* Böylece yazılar kenarlara kadar yayılabilir */
+    }
+}
